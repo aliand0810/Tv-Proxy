@@ -1,3 +1,4 @@
+const { Readable } = require('node:stream');
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,7 +15,7 @@ app.get('/proxy', async (req, res) => {
 
   try {
     const response = await fetch(targetUrl);
-    response.body.pipe(res);
+    Readable.fromWeb(response.body).pipe(res);
   } catch (error) {
     console.error(error);
     res.status(500).send('Erreur lors de la récupération du flux');
