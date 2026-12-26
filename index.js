@@ -14,8 +14,10 @@ app.get('/proxy', async (req, res) => {
   }
 
   try {
-    const response = await fetch(targetUrl);
-    Readable.fromWeb(response.body).pipe(res);
+    const response = await fetch(targetUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0' }
+    });
+    Readable.fromWeb(response.body).pipes(res);
   } catch (error) {
     console.error(error);
     res.status(500).send('Erreur lors de la récupération du flux');
