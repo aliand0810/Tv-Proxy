@@ -17,6 +17,7 @@ app.get('/proxy', async (req, res) => {
     response.body.pipe(res);
   } catch (error) {
     res.status(500).send('Erreur lors de la récupération du flux');
+    console.error(error);
   }
 });
 
